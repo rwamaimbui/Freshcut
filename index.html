@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshCut — Premium Organic Meat, Ordered Together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #2E7D32;
+  --green-light: #E8F5E9;
+  --green-dark: #1B5E20;
+  --blue: #0D47A1;
+  --cream: #FAFAF5;
+  --text: #1a1a1a;
+  --text-light: #777;
+  --beef-color: #8B4513;
+  --chicken-color: #D4A017;
+  --mutton-color: #A0522D;
+  --radius: 16px;
+  --shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes scaleIn { from { opacity:0; transform:scale(.95); } to { opacity:1; transform:scale(1); } }
+@keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
+.anim-up { animation: fadeUp .6s ease both; }
+.anim-up-1 { animation-delay: .1s; }
+.anim-up-2 { animation-delay: .2s; }
+.anim-up-3 { animation-delay: .3s; }
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid #eee;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; }
+.nav-brand span.logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; color: var(--text); }
+.nav-badge { font-size: 10px; color: var(--green); font-weight: 700; background: var(--green-light); padding: 2px 8px; border-radius: 10px; }
+.nav-btns { display: flex; gap: 8px; }
+
+/* ── BUTTONS ── */
+.btn {
+  border: none; border-radius: 10px; padding: 12px 24px;
+  font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 14px;
+  cursor: pointer; transition: all .2s; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--green); color: #fff; }
+.btn-primary:hover { background: var(--green-dark); }
+.btn-secondary { background: var(--green-light); color: var(--green); }
+.btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+.btn-outline:hover { background: rgba(255,255,255,.15); }
+.btn-sm { padding: 8px 16px; font-size: 13px; }
+.btn-block { width: 100%; justify-content: center; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 40%, var(--blue) 100%);
+  padding: 60px 24px 54px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-rule='evenodd'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+.hero-tag { font-size: 13px; letter-spacing: 3px; color: #A5D6A7; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; }
+.hero h1 { font-size: clamp(30px, 6vw, 50px); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 16px; }
+.hero p { font-size: 15px; color: #C8E6C9; line-height: 1.7; max-width: 480px; margin: 0 auto 28px; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ── TRUST STRIP ── */
+.trust-strip {
+  display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+  padding: 24px; background: #F9FBE7; border-bottom: 1px solid #E8F5E9;
+}
+.trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #33691E; }
+
+/* ── SECTION ── */
+.section { padding: 48px 0; }
+.section-title { font-size: 28px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+.section-sub { text-align: center; font-size: 14px; color: var(--text-light); margin-bottom: 36px; }
+
+/* ── HOW IT WORKS ── */
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.step-card {
+  text-align: center; padding: 20px 16px; background: #fff; border-radius: 14px;
+  border: 1px solid #f0f0f0; transition: all .3s;
+}
+.step-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.step-icon { font-size: 30px; margin-bottom: 8px; }
+.step-num { font-size: 11px; color: var(--green); font-weight: 700; margin-bottom: 4px; }
+.step-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.step-desc { font-size: 12px; color: #888; line-height: 1.5; }
+
+/* ── BATCH CARDS ── */
+.batch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.batch-card {
+  background: #fff; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); cursor: pointer; transition: all .3s; border: 1px solid #f0f0f0;
+}
+.batch-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+.batch-img {
+  height: 150px; display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.batch-img .emoji { font-size: 56px; }
+.batch-organic { position: absolute; top: 12px; right: 12px; background: #fff; border-radius: 20px; padding: 4px 10px; font-size: 11px; font-weight: 700; color: var(--green); }
+.batch-status-badge { position: absolute; top: 12px; left: 12px; }
+.batch-body { padding: 20px 22px 22px; }
+.batch-body h3 { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
+.batch-body .batch-desc { font-size: 13px; color: var(--text-light); line-height: 1.5; margin-bottom: 14px; }
+.batch-target-msg {
+  margin-top: 12px; padding: 8px 12px; background: #F1F8E9; border-radius: 8px;
+  font-size: 12px; color: #558B2F;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-track { width: 100%; height: 10px; background: #e8e8e8; border-radius: 5px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 5px; transition: width .8s cubic-bezier(.4,0,.2,1); }
+.progress-labels { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; }
+.progress-labels .pledged { color: #555; font-weight: 500; }
+.progress-labels .pct { font-weight: 700; }
+
+/* ── STATUS BADGE ── */
+.status-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: .3px;
+}
+
+/* ── DETAIL PAGE ── */
+.detail-header {
+  border-radius: 20px; padding: 28px 24px; margin-bottom: 32px;
+}
+.detail-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.detail-top .emoji { font-size: 44px; }
+.detail-top h1 { font-size: 30px; font-weight: 800; }
+.detail-top p { font-size: 14px; color: #666; margin-top: 4px; }
+.detail-top .status-ml { margin-left: auto; }
+.detail-info {
+  margin-top: 14px; padding: 10px 14px; background: #fff; border-radius: 10px;
+  font-size: 13px; color: #558B2F; font-weight: 500;
+}
+.back-btn {
+  background: none; border: none; cursor: pointer; font-size: 14px;
+  color: var(--green); font-weight: 600; margin-bottom: 24px;
+  font-family: 'DM Sans', sans-serif; display: flex; align-items: center; gap: 6px;
+}
+
+/* ── CUT CARDS ── */
+.cuts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.cut-card {
+  background: #fff; border-radius: 14px; padding: 20px; border: 1px solid #f0f0f0;
+  transition: all .2s; cursor: pointer;
+}
+.cut-card:hover { border-color: var(--green); box-shadow: 0 4px 16px rgba(46,125,50,.1); }
+.cut-card .emoji { font-size: 26px; margin-bottom: 8px; }
+.cut-card h3 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.cut-card .desc { font-size: 12px; color: #888; line-height: 1.5; margin-bottom: 12px; }
+.cut-card .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.cut-card .price { font-size: 18px; font-weight: 700; color: var(--green); }
+.cut-card .price small { font-size: 12px; font-weight: 400; color: #999; }
+.cut-card .min { font-size: 11px; color: #999; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,.5); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; animation: fadeIn .2s;
+}
+.modal-overlay.hidden { display: none; }
+.modal {
+  background: #fff; border-radius: 20px; max-width: 520px; width: 100%;
+  max-height: 90vh; overflow: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,.2); animation: scaleIn .3s cubic-bezier(.4,0,.2,1);
+  padding: 28px;
+}
+.modal h2 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+.modal .modal-sub { font-size: 13px; color: #888; margin-bottom: 24px; }
+.modal label { display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px; }
+.modal input, .modal select {
+  width: 100%; padding: 12px 14px; border-radius: 10px; border: 1.5px solid #e0e0e0;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none;
+  transition: border-color .2s; margin-bottom: 16px;
+}
+.modal input:focus { border-color: var(--green); }
+
+.qty-control { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.qty-btn {
+  width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid #e0e0e0;
+  background: #fff; font-size: 18px; cursor: pointer; transition: all .2s;
+}
+.qty-btn:hover { border-color: var(--green); background: var(--green-light); }
+.qty-val { font-size: 24px; font-weight: 700; min-width: 40px; text-align: center; }
+.qty-unit { font-size: 13px; color: #999; }
+
+.cost-box {
+  background: #F1F8E9; border-radius: 12px; padding: 16px; margin-bottom: 20px;
+}
+.cost-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+.cost-row .label { color: #555; }
+.cost-row .value { font-weight: 700; color: var(--text); }
+.cost-row .value.green { color: var(--green); }
+.cost-row .value.light { font-weight: 500; color: #888; }
+
+.modal-note { font-size: 12px; color: #999; line-height: 1.6; margin-bottom: 20px; }
+.modal-btns { display: flex; gap: 12px; }
+.modal-btns .btn { flex: 1; justify-content: center; }
+.modal-btns .btn:last-child { flex: 2; }
+
+.confirm-list { background: #f9f9f9; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+.confirm-row {
+  display: flex; justify-content: space-between; padding: 8px 0;
+  border-bottom: 1px solid #eee; font-size: 14px;
+}
+.confirm-row:last-child { border: none; }
+.confirm-row .k { color: #888; }
+.confirm-row .v { font-weight: 600; }
+
+.success-center { text-align: center; padding: 16px 0; }
+.success-center .big-emoji { font-size: 56px; margin-bottom: 12px; }
+.success-center h2 { color: var(--green); margin-bottom: 8px; }
+.success-center p { font-size: 14px; color: #888; max-width: 340px; margin: 0 auto 8px; line-height: 1.6; }
+.success-center .sub { font-size: 13px; color: #aaa; margin-bottom: 24px; }
+
+/* ── WAITLIST CATS ── */
+.cat-toggles { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.cat-toggle {
+  padding: 8px 16px; border-radius: 20px; border: 2px solid #e0e0e0;
+  background: #fff; font-family: 'DM Sans', sans-serif; font-size: 13px;
+  font-weight: 600; color: #666; cursor: pointer; transition: all .2s;
+}
+.cat-toggle.active { border-color: var(--green); background: var(--green-light); color: var(--green); }
+
+/* ── ADMIN ── */
+.admin-header h1 { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+.admin-header p { font-size: 14px; color: #888; margin-bottom: 24px; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.summary-card { border-radius: 14px; padding: 18px 16px; }
+.summary-card .icon { font-size: 24px; margin-bottom: 6px; }
+.summary-card .label { font-size: 11px; color: #888; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 2px; }
+.summary-card .value { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; }
+
+.tabs { display: flex; gap: 4px; background: #f5f5f5; border-radius: 10px; padding: 4px; width: fit-content; margin-bottom: 24px; }
+.tab {
+  padding: 10px 20px; border-radius: 8px; border: none; background: transparent;
+  color: #666; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 13px;
+  cursor: pointer; transition: all .2s;
+}
+.tab.active { background: var(--green); color: #fff; }
+
+.admin-table-wrap {
+  background: #fff; border-radius: 14px; border: 1px solid #f0f0f0; overflow-x: auto;
+}
+.admin-table-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 20px; border-bottom: 1px solid #f0f0f0;
+}
+.admin-table-header span { font-weight: 600; color: #333; }
+table { width: 100%; border-collapse: collapse; min-width: 550px; }
+th {
+  text-align: left; padding: 12px 14px; font-size: 12px; font-weight: 600;
+  color: #888; text-transform: uppercase; letter-spacing: .5px; border-bottom: 2px solid #f0f0f0;
+}
+td { padding: 12px 14px; font-size: 14px; color: #333; border-bottom: 1px solid #f5f5f5; }
+.status-select {
+  padding: 6px 10px; border-radius: 8px; border: 1.5px solid #e0e0e0;
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+}
+.deposit-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+}
+.deposit-paid { background: #E8F5E9; color: #2E7D32; }
+.deposit-pending { background: #FFF3E0; color: #E65100; }
+
+.empty-state { text-align: center; padding: 40px 24px; }
+.empty-state .icon { font-size: 40px; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; color: #888; margin-bottom: 16px; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; padding: 32px 24px; border-top: 1px solid #eee; background: #fff;
+}
+.footer p { font-size: 12px; color: #aaa; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .hero { padding: 40px 20px 36px; }
+  .hero h1 { font-size: 28px; }
+  .trust-strip { gap: 16px; padding: 16px; }
+  .trust-item { font-size: 12px; }
+  .nav { padding: 10px 16px; }
+  .batch-grid, .cuts-grid { grid-template-columns: 1fr; }
+  .detail-top { flex-direction: column; align-items: flex-start; }
+  .detail-top .status-ml { margin-left: 0; }
+  .summary-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── PAGE VISIBILITY ── */
+.page { display: none; }
+.page.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="nav">
+  <a class="nav-brand" onclick="showPage('home')">
+    <span style="font-size:24px">🥩</span>
+    <span class="logo-text">FreshCut</span>
+    <span class="nav-badge">ORGANIC</span>
+  </a>
+  <div class="nav-btns">
+    <button class="btn btn-secondary btn-sm" id="admin-toggle" onclick="toggleAdmin()">Admin</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME PAGE ═══════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">🌿 Farm Fresh · Organic · Direct to You</div>
+      <h1>Premium Meat,<br>Ordered Together</h1>
+      <p>We purchase direct from organic farms once enough orders are collected. Fresher meat, zero waste, better prices for you.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="document.getElementById('batches-section').scrollIntoView({behavior:'smooth'})">Browse Batches ↓</button>
+        <button class="btn btn-outline" onclick="openWaitlist()">Join Waitlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-item"><span style="font-size:18px">🌱</span> 100% Organic</div>
+    <div class="trust-item"><span style="font-size:18px">🚜</span> Farm to Table</div>
+    <div class="trust-item"><span style="font-size:18px">♻️</span> Zero Waste Model</div>
+    <div class="trust-item"><span style="font-size:18px">💰</span> 20% Deposit Only</div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section container">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">A smarter way to buy premium, organic meat</p>
+    <div class="steps-grid">
+      <div class="step-card anim-up">
+        <div class="step-icon">🔍</div>
+        <div class="step-num">STEP 1</div>
+        <div class="step-title">Browse</div>
+        <div class="step-desc">See active batches & available cuts</div>
+      </div>
+      <div class="step-card anim-up anim-up-1">
+        <div class="step-icon">✋</div>
+        <div class="step-num">STEP 2</div>
+        <div class="step-title">Pledge</div>
+        <div class="step-desc">Reserve your quantity & pay 20% deposit</div>
+      </div>
+      <div class="step-card anim-up anim-up-2">
+        <div class="step-icon">📊</div>
+        <div class="step-num">STEP 3</div>
+        <div class="step-title">Fill</div>
+        <div class="step-desc">Batch fills as more customers join</div>
+      </div>
+      <div class="step-card anim-up anim-up-3">
+        <div class="step-icon">✅</div>
+        <div class="step-num">STEP 4</div>
+        <div class="step-title">Confirmed</div>
+        <div class="step-desc">Target met — we order from the farm</div>
+      </div>
+      <div class="step-card anim-up" style="animation-delay:.4s">
+        <div class="step-icon">📦</div>
+        <div class="step-num">STEP 5</div>
+        <div class="step-title">Collect</div>
+        <div class="step-desc">Choose pickup or delivery & pay balance</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BATCHES -->
+  <div id="batches-section" class="section container" style="padding-bottom:64px">
+    <h2 class="section-title">Active Batches</h2>
+    <p class="section-sub">Pledge now to help reach the target — the sooner we fill, the sooner you eat!</p>
+    <div class="batch-grid" id="batch-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════ DETAIL PAGE ═══════════ -->
+<div id="page-detail" class="page">
+  <div class="container" style="padding-top:32px;padding-bottom:64px">
+    <button class="back-btn" onclick="showPage('home')">← Back to Batches</button>
+    <div class="detail-header" id="detail-header"></div>
+    <h2 style="font-size:22px;font-weight:700;margin-bottom:20px">Available Cuts</h2>
+    <div class="cuts-grid" id="cuts-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════ ADMIN PAGE ═══════════ -->
+<div id="page-admin" class="page">
+  <div class="container" style="padding-top:32px;padding-bottom:64px">
+    <div class="admin-header">
+      <h1>Admin Dashboard</h1>
+      <p>Manage batches, pledges, and schedules</p>
+    </div>
+    <div class="summary-grid" id="admin-summary"></div>
+    <div class="tabs">
+      <button class="tab active" onclick="setAdminTab('batches',this)">Batches</button>
+      <button class="tab" onclick="setAdminTab('pledges',this)">Pledges</button>
+      <button class="tab" onclick="setAdminTab('schedule',this)">Schedule</button>
+    </div>
+    <div id="admin-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════ PLEDGE MODAL ═══════════ -->
+<div class="modal-overlay hidden" id="pledge-modal" onclick="closePledgeModal()">
+  <div class="modal" onclick="event.stopPropagation()" id="pledge-modal-body"></div>
+</div>
+
+<!-- ═══════════ WAITLIST MODAL ═══════════ -->
+<div class="modal-overlay hidden" id="waitlist-modal" onclick="closeWaitlist()">
+  <div class="modal" onclick="event.stopPropagation()" id="waitlist-modal-body"></div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <p>© 2026 FreshCut · Farm Fresh Organic Meat · Powered by Community Group Buying</p>
+</footer>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const CATEGORIES = {
+  beef:    { name: "Beef",    target: 30, unit: "kg", icon: "🥩", color: "#8B4513" },
+  chicken: { name: "Chicken", target: 20, unit: "kg", icon: "🍗", color: "#D4A017" },
+  mutton:  { name: "Mutton",  target: 15, unit: "kg", icon: "🍖", color: "#A0522D" },
+};
+
+const PRODUCTS = [
+  { id:"b1", cat:"beef", name:"Brisket", price:850, min:2, desc:"Slow-cook favourite, rich marbling" },
+  { id:"b2", cat:"beef", name:"Ribeye Steak", price:1200, min:1, desc:"Premium cut, perfect for grilling" },
+  { id:"b3", cat:"beef", name:"Beef Mince", price:650, min:2, desc:"Lean ground beef, versatile" },
+  { id:"b4", cat:"beef", name:"Short Ribs", price:900, min:2, desc:"Fall-off-the-bone tender" },
+  { id:"b5", cat:"beef", name:"Roast Joint", price:780, min:3, desc:"Sunday roast centrepiece" },
+  { id:"c1", cat:"chicken", name:"Whole Chicken", price:450, min:2, desc:"Free-range, farm fresh" },
+  { id:"c2", cat:"chicken", name:"Chicken Breast", price:580, min:1, desc:"Skinless, boneless fillets" },
+  { id:"c3", cat:"chicken", name:"Drumsticks", price:350, min:2, desc:"Perfect for braai" },
+  { id:"c4", cat:"chicken", name:"Chicken Wings", price:400, min:2, desc:"Crispy wing perfection" },
+  { id:"m1", cat:"mutton", name:"Lamb Chops", price:1100, min:1, desc:"Tender, succulent chops" },
+  { id:"m2", cat:"mutton", name:"Leg of Lamb", price:950, min:2, desc:"Whole leg, bone-in" },
+  { id:"m3", cat:"mutton", name:"Shoulder", price:800, min:2, desc:"Slow roast masterpiece" },
+  { id:"m4", cat:"mutton", name:"Lamb Mince", price:700, min:1, desc:"For kofta, burgers & more" },
+  { id:"m5", cat:"mutton", name:"Rack of Lamb", price:1400, min:1, desc:"Show-stopping centrepiece" },
+];
+
+const STATUS_MAP = {
+  open:        { label:"Open for Pledges", color:"#2E7D32", bg:"#E8F5E9" },
+  nearly_full: { label:"Nearly Full",      color:"#E65100", bg:"#FFF3E0" },
+  complete:    { label:"Batch Complete",    color:"#1565C0", bg:"#E3F2FD" },
+  ordering:    { label:"Ordering Now",      color:"#6A1B9A", bg:"#F3E5F5" },
+  ready:       { label:"Ready for Pickup",  color:"#00695C", bg:"#E0F2F1" },
+  delivered:   { label:"Delivered",         color:"#37474F", bg:"#ECEFF1" },
+};
+
+let batches = [
+  { id:"batch-1", catId:"beef",    pledged:18.5, status:"open",        est:"2026-04-01" },
+  { id:"batch-2", catId:"chicken", pledged:16,   status:"nearly_full", est:"2026-03-28" },
+  { id:"batch-3", catId:"mutton",  pledged:5,    status:"open",        est:"2026-04-05" },
+];
+
+let pledges = [
+  { id:"p1", batchId:"batch-1", productId:"b1", customer:"Sarah M.",  qty:3, depositPaid:true,  total:2550, deposit:510 },
+  { id:"p2", batchId:"batch-1", productId:"b2", customer:"James K.",  qty:2, depositPaid:true,  total:2400, deposit:480 },
+  { id:"p3", batchId:"batch-2", productId:"c1", customer:"Grace N.",  qty:5, depositPaid:true,  total:2250, deposit:450 },
+  { id:"p4", batchId:"batch-2", productId:"c3", customer:"Peter O.",  qty:4, depositPaid:false, total:1400, deposit:280 },
+  { id:"p5", batchId:"batch-3", productId:"m1", customer:"Lucy W.",   qty:2, depositPaid:true,  total:2200, deposit:440 },
+];
+
+let currentBatch = null;
+let currentProduct = null;
+let pledgeQty = 1;
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-' + p).classList.add('active');
+  window.scrollTo(0, 0);
+  if (p === 'home') renderBatches();
+  if (p === 'admin') renderAdmin();
+}
+
+function toggleAdmin() {
+  const cur = document.getElementById('page-admin').classList.contains('active');
+  if (cur) {
+    showPage('home');
+    document.getElementById('admin-toggle').textContent = 'Admin';
+  } else {
+    showPage('admin');
+    document.getElementById('admin-toggle').textContent = '← Customer View';
+  }
+}
+
+// ─── RENDER BATCHES ──────────────────────────────────────────────────────────
+function statusBadgeHTML(status) {
+  const s = STATUS_MAP[status] || STATUS_MAP.open;
+  return `<span class="status-badge" style="color:${s.color};background:${s.bg}">${s.label}</span>`;
+}
+
+function renderBatches() {
+  const grid = document.getElementById('batch-grid');
+  grid.innerHTML = batches.map((b, i) => {
+    const cat = CATEGORIES[b.catId];
+    const pct = Math.round((b.pledged / cat.target) * 100);
+    const remaining = Math.max(cat.target - b.pledged, 0).toFixed(1);
+    return `
+      <div class="batch-card anim-up anim-up-${i+1}" onclick="openBatch('${b.id}')">
+        <div class="batch-img" style="background:linear-gradient(135deg,${cat.color}22,${cat.color}44)">
+          <span class="emoji">${cat.icon}</span>
+          <div class="batch-status-badge">${statusBadgeHTML(b.status)}</div>
+          <div class="batch-organic">🌿 Organic</div>
+        </div>
+        <div class="batch-body">
+          <h3>${cat.name} Batch</h3>
+          <p class="batch-desc">Farm-fresh, organic ${cat.name.toLowerCase()} · Direct from trusted farms</p>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,${cat.color},${cat.color}cc)"></div></div>
+          <div class="progress-labels">
+            <span class="pledged">${b.pledged}${cat.unit} / ${cat.target}${cat.unit}</span>
+            <span class="pct" style="color:${pct>=80?'#E65100':'#2E7D32'}">${pct}%</span>
+          </div>
+          <div class="batch-target-msg">🎯 ${remaining > 0 ? remaining + cat.unit + ' more needed to unlock this batch' : 'Batch target reached!'}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ─── BATCH DETAIL ────────────────────────────────────────────────────────────
+function openBatch(batchId) {
+  currentBatch = batches.find(b => b.id === batchId);
+  if (!currentBatch) return;
+  const cat = CATEGORIES[currentBatch.catId];
+  const pct = Math.round((currentBatch.pledged / cat.target) * 100);
+  const remaining = Math.max(cat.target - currentBatch.pledged, 0).toFixed(1);
+
+  document.getElementById('detail-header').innerHTML = `
+    <div style="background:linear-gradient(135deg,${cat.color}15,${cat.color}30);border-radius:20px;padding:28px 24px;">
+      <div class="detail-top">
+        <span class="emoji">${cat.icon}</span>
+        <div>
+          <h1>${cat.name} Batch</h1>
+          <p>Farm-fresh organic ${cat.name.toLowerCase()} · Est. delivery: ${currentBatch.est}</p>
+        </div>
+        <div class="status-ml">${statusBadgeHTML(currentBatch.status)}</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,${cat.color},${cat.color}cc)"></div></div>
+      <div class="progress-labels">
+        <span class="pledged">${currentBatch.pledged}${cat.unit} pledged of ${cat.target}${cat.unit}</span>
+        <span class="pct" style="color:${pct>=80?'#E65100':'#2E7D32'}">${pct}% filled</span>
+      </div>
+      <div class="detail-info">🎯 ${remaining > 0 ? 'Only ' + remaining + cat.unit + ' more to go! Once we hit ' + cat.target + cat.unit + ', we order from the farm.' : 'Target reached! This batch is being sourced.'}</div>
+    </div>
+  `;
+
+  const products = PRODUCTS.filter(p => p.cat === currentBatch.catId);
+  document.getElementById('cuts-grid').innerHTML = products.map(p => `
+    <div class="cut-card" onclick="openPledge('${p.id}')">
+      <div class="emoji">${cat.icon}</div>
+      <h3>${p.name}</h3>
+      <p class="desc">${p.desc}</p>
+      <div class="price-row">
+        <span class="price">KES ${p.price.toLocaleString()}<small>/kg</small></span>
+        <span class="min">Min: ${p.min}kg</span>
+      </div>
+      <button class="btn btn-primary btn-block btn-sm">Reserve This Cut</button>
+    </div>
+  `).join('');
+
+  showPage('detail');
+}
+
+// ─── PLEDGE MODAL ────────────────────────────────────────────────────────────
+function openPledge(productId) {
+  currentProduct = PRODUCTS.find(p => p.id === productId);
+  if (!currentProduct) return;
+  pledgeQty = currentProduct.min;
+  renderPledgeStep1();
+  document.getElementById('pledge-modal').classList.remove('hidden');
+}
+
+function closePledgeModal() {
+  document.getElementById('pledge-modal').classList.add('hidden');
+}
+
+function renderPledgeStep1() {
+  const p = currentProduct;
+  const cat = CATEGORIES[currentBatch.catId];
+  const total = pledgeQty * p.price;
+  const deposit = Math.round(total * 0.2);
+  const balance = total - deposit;
+
+  document.getElementById('pledge-modal-body').innerHTML = `
+    <h2>Reserve ${p.name}</h2>
+    <p class="modal-sub">${cat.name} Batch · KES ${p.price}/kg · Min ${p.min}kg</p>
+
+    <label>Your Name</label>
+    <input type="text" id="pledge-name" placeholder="Full name">
+
+    <label>Phone Number</label>
+    <input type="tel" id="pledge-phone" placeholder="+254 7XX XXX XXX">
+
+    <label>Quantity (kg)</label>
+    <div class="qty-control">
+      <button class="qty-btn" onclick="changePledgeQty(-1)">−</button>
+      <span class="qty-val" id="qty-display">${pledgeQty}</span>
+      <button class="qty-btn" onclick="changePledgeQty(1)">+</button>
+      <span class="qty-unit">kg</span>
+    </div>
+
+    <div class="cost-box">
+      <div class="cost-row"><span class="label">Estimated Total</span><span class="value">KES ${total.toLocaleString()}</span></div>
+      <div class="cost-row"><span class="label">Deposit (20%)</span><span class="value green">KES ${deposit.toLocaleString()}</span></div>
+      <div class="cost-row"><span class="label">Balance on Delivery</span><span class="value light">KES ${balance.toLocaleString()}</span></div>
+    </div>
+
+    <p class="modal-note">ⓘ This is a reservation, not an immediate purchase. Your deposit secures your order. The remaining 80% is due upon delivery once the batch target is met.</p>
+
+    <div class="modal-btns">
+      <button class="btn btn-secondary" onclick="closePledgeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="reviewPledge()">Review Pledge →</button>
+    </div>
+  `;
+}
+
+function changePledgeQty(delta) {
+  pledgeQty = Math.max(currentProduct.min, pledgeQty + delta);
+  renderPledgeStep1();
+  // Restore input values
+}
+
+function reviewPledge() {
+  const name = document.getElementById('pledge-name').value.trim();
+  const phone = document.getElementById('pledge-phone').value.trim();
+  if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+
+  const p = currentProduct;
+  const cat = CATEGORIES[currentBatch.catId];
+  const total = pledgeQty * p.price;
+  const deposit = Math.round(total * 0.2);
+  const balance = total - deposit;
+
+  document.getElementById('pledge-modal-body').innerHTML = `
+    <h2>Confirm Your Pledge</h2>
+    <div class="confirm-list">
+      <div class="confirm-row"><span class="k">Customer</span><span class="v">${name}</span></div>
+      <div class="confirm-row"><span class="k">Phone</span><span class="v">${phone}</span></div>
+      <div class="confirm-row"><span class="k">Product</span><span class="v">${p.name} (${cat.name})</span></div>
+      <div class="confirm-row"><span class="k">Quantity</span><span class="v">${pledgeQty}kg</span></div>
+      <div class="confirm-row"><span class="k">Total</span><span class="v">KES ${total.toLocaleString()}</span></div>
+      <div class="confirm-row"><span class="k">Deposit Due Now</span><span class="v" style="color:#2E7D32">KES ${deposit.toLocaleString()}</span></div>
+      <div class="confirm-row"><span class="k">Balance Later</span><span class="v">KES ${balance.toLocaleString()}</span></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-secondary" onclick="renderPledgeStep1()">← Back</button>
+      <button class="btn btn-primary" onclick="confirmPledge('${name}','${phone}',${total},${deposit})">Confirm & Pay Deposit</button>
+    </div>
+  `;
+}
+
+function confirmPledge(name, phone, total, deposit) {
+  // Add pledge
+  pledges.push({
+    id: 'p' + Date.now(),
+    batchId: currentBatch.id,
+    productId: currentProduct.id,
+    customer: name,
+    qty: pledgeQty,
+    depositPaid: true,
+    total: total,
+    deposit: deposit,
+  });
+
+  // Update batch
+  const b = batches.find(bb => bb.id === currentBatch.id);
+  const cat = CATEGORIES[b.catId];
+  b.pledged = Math.round((b.pledged + pledgeQty) * 10) / 10;
+  b.pledged = Math.min(b.pledged, cat.target * 1.1);
+  const pct = b.pledged / cat.target;
+  if (pct >= 1) b.status = 'complete';
+  else if (pct >= 0.8) b.status = 'nearly_full';
+
+  document.getElementById('pledge-modal-body').innerHTML = `
+    <div class="success-center">
+      <div class="big-emoji">✅</div>
+      <h2>Pledge Confirmed!</h2>
+      <p>Your reservation for ${pledgeQty}kg of ${currentProduct.name} has been recorded. You'll receive an SMS confirmation shortly.</p>
+      <p class="sub">We'll notify you when the batch reaches its target.</p>
+      <button class="btn btn-primary" onclick="closePledgeModal();openBatch('${currentBatch.id}')">Done</button>
+    </div>
+  `;
+}
+
+// ─── WAITLIST MODAL ──────────────────────────────────────────────────────────
+let waitlistCats = [];
+
+function openWaitlist() {
+  waitlistCats = [];
+  renderWaitlistForm();
+  document.getElementById('waitlist-modal').classList.remove('hidden');
+}
+
+function closeWaitlist() {
+  document.getElementById('waitlist-modal').classList.add('hidden');
+}
+
+function toggleWaitlistCat(catId) {
+  if (waitlistCats.includes(catId)) waitlistCats = waitlistCats.filter(c => c !== catId);
+  else waitlistCats.push(catId);
+  renderWaitlistForm();
+}
+
+function renderWaitlistForm() {
+  const catBtns = Object.entries(CATEGORIES).map(([id, c]) =>
+    `<button class="cat-toggle ${waitlistCats.includes(id)?'active':''}" onclick="toggleWaitlistCat('${id}')">${c.icon} ${c.name}</button>`
+  ).join('');
+
+  document.getElementById('waitlist-modal-body').innerHTML = `
+    <h2>Join the Waitlist</h2>
+    <p class="modal-sub">Tell us what you'd like to order monthly so we can plan our first batches.</p>
+    <label>Name</label>
+    <input type="text" id="wl-name" placeholder="Full name">
+    <label>Phone</label>
+    <input type="tel" id="wl-phone" placeholder="+254 7XX XXX XXX">
+    <label>Preferred Categories</label>
+    <div class="cat-toggles">${catBtns}</div>
+    <label>Estimated Monthly Order (kg)</label>
+    <input type="number" id="wl-kg" placeholder="e.g. 10">
+    <div class="modal-btns" style="margin-top:8px">
+      <button class="btn btn-secondary" onclick="closeWaitlist()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitWaitlist()">Join Waitlist</button>
+    </div>
+  `;
+}
+
+function submitWaitlist() {
+  const name = document.getElementById('wl-name').value.trim();
+  const phone = document.getElementById('wl-phone').value.trim();
+  const kg = document.getElementById('wl-kg').value;
+  if (!name || !phone || waitlistCats.length === 0 || !kg) {
+    alert('Please fill in all fields and select at least one category.');
+    return;
+  }
+  document.getElementById('waitlist-modal-body').innerHTML = `
+    <div class="success-center">
+      <div class="big-emoji">🎉</div>
+      <h2 style="color:var(--green)">You're on the list!</h2>
+      <p>We'll notify you when your preferred batches open. Thank you for helping us plan!</p>
+      <button class="btn btn-primary" style="margin-top:16px" onclick="closeWaitlist()">Done</button>
+    </div>
+  `;
+}
+
+// ─── ADMIN ───────────────────────────────────────────────────────────────────
+let adminTab = 'batches';
+
+function setAdminTab(t, el) {
+  adminTab = t;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderAdminContent();
+}
+
+function renderAdmin() {
+  const totalDeposits = pledges.filter(p => p.depositPaid).reduce((s, p) => s + p.deposit, 0);
+  const pendingCount = pledges.filter(p => !p.depositPaid).length;
+
+  document.getElementById('admin-summary').innerHTML = `
+    <div class="summary-card" style="background:#E8F5E9"><div class="icon">📦</div><div class="label">Active Batches</div><div class="value">${batches.length}</div></div>
+    <div class="summary-card" style="background:#E3F2FD"><div class="icon">🤝</div><div class="label">Total Pledges</div><div class="value">${pledges.length}</div></div>
+    <div class="summary-card" style="background:#FFF3E0"><div class="icon">💰</div><div class="label">Deposits Collected</div><div class="value">KES ${totalDeposits.toLocaleString()}</div></div>
+    <div class="summary-card" style="background:#FCE4EC"><div class="icon">⏳</div><div class="label">Pending Deposits</div><div class="value">${pendingCount}</div></div>
+  `;
+  renderAdminContent();
+}
+
+function renderAdminContent() {
+  const el = document.getElementById('admin-content');
+  if (adminTab === 'batches') {
+    const rows = batches.map(b => {
+      const cat = CATEGORIES[b.catId];
+      const pct = Math.round((b.pledged / cat.target) * 100);
+      const opts = Object.entries(STATUS_MAP).map(([k, v]) =>
+        `<option value="${k}" ${b.status===k?'selected':''}>${v.label}</option>`
+      ).join('');
+      return `<tr>
+        <td><span style="margin-right:8px">${cat.icon}</span><strong>${cat.name}</strong></td>
+        <td>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:80px"><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${cat.color}"></div></div></div>
+            <span style="font-size:13px;font-weight:600">${b.pledged}/${cat.target}${cat.unit}</span>
+          </div>
+        </td>
+        <td><select class="status-select" onchange="updateBatchStatus('${b.id}',this.value)">${opts}</select></td>
+        <td>${b.est}</td>
+        <td><button class="btn btn-secondary btn-sm">Edit</button></td>
+      </tr>`;
+    }).join('');
+
+    el.innerHTML = `
+      <div class="admin-table-wrap">
+        <div class="admin-table-header"><span>All Batches</span><button class="btn btn-primary btn-sm">+ New Batch</button></div>
+        <table><thead><tr><th>Category</th><th>Progress</th><th>Status</th><th>Est. Delivery</th><th>Actions</th></tr></thead>
+        <tbody>${rows}</tbody></table>
+      </div>
+    `;
+  } else if (adminTab === 'pledges') {
+    const rows = pledges.map(p => {
+      const prod = PRODUCTS.find(pr => pr.id === p.productId);
+      return `<tr>
+        <td><strong>${p.customer}</strong></td>
+        <td>${prod ? prod.name : '—'}</td>
+        <td>${p.qty}kg</td>
+        <td>KES ${p.total.toLocaleString()}</td>
+        <td>KES ${p.deposit.toLocaleString()}</td>
+        <td><span class="deposit-badge ${p.depositPaid?'deposit-paid':'deposit-pending'}">${p.depositPaid?'Deposit Paid':'Pending'}</span></td>
+      </tr>`;
+    }).join('');
+
+    el.innerHTML = `
+      <div class="admin-table-wrap">
+        <table><thead><tr><th>Customer</th><th>Product</th><th>Qty</th><th>Total</th><th>Deposit</th><th>Status</th></tr></thead>
+        <tbody>${rows}</tbody></table>
+      </div>
+    `;
+  } else {
+    el.innerHTML = `
+      <div class="empty-state" style="background:#fff;border-radius:14px;border:1px solid #f0f0f0">
+        <div class="icon">📅</div>
+        <p>Schedule management will be available here once batches are complete.</p>
+        <button class="btn btn-primary btn-sm">+ Add Time Slots</button>
+      </div>
+    `;
+  }
+}
+
+function updateBatchStatus(batchId, status) {
+  const b = batches.find(bb => bb.id === batchId);
+  if (b) b.status = status;
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+renderBatches();
+</script>
+</body>
+</html>
